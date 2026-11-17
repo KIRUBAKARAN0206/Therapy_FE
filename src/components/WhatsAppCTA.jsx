@@ -43,6 +43,7 @@ export default function WhatsAppCTA() {
       href={whatsappUrl} 
       target="_blank" 
       rel="noopener noreferrer" 
+      className="floating-cta-whatsapp"
       style={styles.floatingBtn}
       title="Chat with Us"
       onMouseEnter={(e) => {

@@ -30,6 +30,7 @@ export default function CallCTA() {
   return (
     <a 
       href={`tel:${phoneNumber}`} 
+      className="floating-cta-call"
       style={styles.floatingBtn}
       title="Call Clinic"
       onMouseEnter={(e) => {

@@ -2567,7 +2567,7 @@ body {
     font-size: 0.92rem !important;
   }
   
-  /* Inputs mobile padding */
+  /* Inputs mobile font-size (prevents iOS auto-zoom) & safe default padding */
   input[type="text"],
   input[type="email"],
   input[type="tel"],
@@ -2576,7 +2576,36 @@ body {
   select,
   textarea {
     font-size: 16px !important; /* Prevents iOS auto-zoom on input focus */
-    padding: 12px 14px !important;
+    padding: 12px 14px;
+  }
+
+  /* Form inputs with leading icons: retain proper left padding so text never overlaps icon */
+  .input-with-icon,
+  .has-icon,
+  .booking-form-grid input,
+  .booking-form-grid select,
+  .booking-form-grid textarea,
+  .online-booking-grid input,
+  .online-booking-grid select,
+  .online-booking-grid textarea,
+  .online-form-row input,
+  .online-form-row select,
+  .online-form-row textarea {
+    padding-left: 48px !important;
+  }
+
+  /* Responsive floating action buttons on mobile */
+  .floating-cta-whatsapp {
+    bottom: 20px !important;
+    right: 16px !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .floating-cta-call {
+    bottom: 78px !important;
+    right: 16px !important;
+    width: 48px !important;
+    height: 48px !important;
   }
 }
 

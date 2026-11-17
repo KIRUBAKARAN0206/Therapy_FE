@@ -316,15 +316,27 @@ export default function OnlineTherapyPage({ onAddBooking }) {
       alignItems: 'center',
       gap: '6px'
     },
+    inputContainer: {
+      position: 'relative',
+      width: '100%',
+      display: 'flex',
+      alignItems: 'center'
+    },
     iconWrapper: {
       position: 'absolute',
       left: '16px',
-      top: '41px',
-      color: 'var(--text-muted)'
+      top: '50%',
+      transform: 'translateY(-50%)',
+      color: 'var(--text-muted)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none',
+      zIndex: 2
     },
     input: {
       width: '100%',
-      padding: '12px 16px 12px 44px',
+      padding: '12px 16px 12px 48px',
       borderRadius: 'var(--radius-sm)',
       border: '1px solid var(--border-light)',
       backgroundColor: 'var(--bg-main)',
@@ -335,9 +347,24 @@ export default function OnlineTherapyPage({ onAddBooking }) {
       height: '48px',
       boxSizing: 'border-box'
     },
+    textareaContainer: {
+      position: 'relative',
+      width: '100%'
+    },
+    textareaIconWrapper: {
+      position: 'absolute',
+      left: '16px',
+      top: '16px',
+      color: 'var(--text-muted)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none',
+      zIndex: 2
+    },
     textarea: {
       width: '100%',
-      padding: '12px 16px 12px 44px',
+      padding: '12px 16px 12px 48px',
       borderRadius: 'var(--radius-sm)',
       border: '1px solid var(--border-light)',
       backgroundColor: 'var(--bg-main)',
@@ -346,7 +373,8 @@ export default function OnlineTherapyPage({ onAddBooking }) {
       transition: 'var(--transition-fast)',
       outline: 'none',
       minHeight: '100px',
-      resize: 'vertical'
+      resize: 'vertical',
+      boxSizing: 'border-box'
     },
     errorText: {
       color: '#ef4444',
@@ -575,15 +603,18 @@ export default function OnlineTherapyPage({ onAddBooking }) {
                   {/* Full Name */}
                   <div style={styles.inputBox}>
                     <label style={styles.label}><User size={15} /> Full Name</label>
-                    <div style={styles.iconWrapper}><User size={16} /></div>
-                    <input 
-                      type="text" 
-                      name="name" 
-                      placeholder="John Doe" 
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      style={{ ...styles.input, borderColor: errors.name ? '#ef4444' : 'var(--border-light)' }} 
-                    />
+                    <div style={styles.inputContainer}>
+                      <div style={styles.iconWrapper}><User size={16} /></div>
+                      <input 
+                        type="text" 
+                        name="name" 
+                        placeholder="John Doe" 
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="input-with-icon"
+                        style={{ ...styles.input, borderColor: errors.name ? '#ef4444' : 'var(--border-light)' }} 
+                      />
+                    </div>
                     {errors.name && <span style={styles.errorText}>{errors.name}</span>}
                   </div>
 
@@ -591,29 +622,35 @@ export default function OnlineTherapyPage({ onAddBooking }) {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }} className="online-form-row">
                     <div style={styles.inputBox}>
                       <label style={styles.label}><Phone size={15} /> Phone Number</label>
-                      <div style={styles.iconWrapper}><Phone size={16} /></div>
-                      <input 
-                        type="tel" 
-                        name="phone" 
-                        placeholder="+91 XXXXX XXXXX" 
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        style={{ ...styles.input, borderColor: errors.phone ? '#ef4444' : 'var(--border-light)' }} 
-                      />
+                      <div style={styles.inputContainer}>
+                        <div style={styles.iconWrapper}><Phone size={16} /></div>
+                        <input 
+                          type="tel" 
+                          name="phone" 
+                          placeholder="+91 XXXXX XXXXX" 
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          className="input-with-icon"
+                          style={{ ...styles.input, borderColor: errors.phone ? '#ef4444' : 'var(--border-light)' }} 
+                        />
+                      </div>
                       {errors.phone && <span style={styles.errorText}>{errors.phone}</span>}
                     </div>
 
                     <div style={styles.inputBox}>
                       <label style={styles.label}><Mail size={15} /> Email Address</label>
-                      <div style={styles.iconWrapper}><Mail size={16} /></div>
-                      <input 
-                        type="email" 
-                        name="email" 
-                        placeholder="john@example.com" 
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        style={{ ...styles.input, borderColor: errors.email ? '#ef4444' : 'var(--border-light)' }} 
-                      />
+                      <div style={styles.inputContainer}>
+                        <div style={styles.iconWrapper}><Mail size={16} /></div>
+                        <input 
+                          type="email" 
+                          name="email" 
+                          placeholder="john@example.com" 
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          className="input-with-icon"
+                          style={{ ...styles.input, borderColor: errors.email ? '#ef4444' : 'var(--border-light)' }} 
+                        />
+                      </div>
                       {errors.email && <span style={styles.errorText}>{errors.email}</span>}
                     </div>
                   </div>
@@ -621,54 +658,65 @@ export default function OnlineTherapyPage({ onAddBooking }) {
                   {/* Location */}
                   <div style={styles.inputBox}>
                     <label style={styles.label}><MapPin size={15} /> Your Location / City</label>
-                    <div style={styles.iconWrapper}><MapPin size={16} /></div>
-                    <input
-                      type="text"
-                      name="location"
-                      placeholder="e.g. Chennai, Tamil Nadu"
-                      value={formData.location}
-                      onChange={handleInputChange}
-                      style={styles.input}
-                    />
+                    <div style={styles.inputContainer}>
+                      <div style={styles.iconWrapper}><MapPin size={16} /></div>
+                      <input
+                        type="text"
+                        name="location"
+                        placeholder="e.g. Chennai, Tamil Nadu"
+                        value={formData.location}
+                        onChange={handleInputChange}
+                        className="input-with-icon"
+                        style={styles.input}
+                      />
+                    </div>
                   </div>
 
                   {/* Video Platform */}
                   <div style={styles.inputBox}>
                     <label style={styles.label}><Video size={15} /> Preferred Video Platform</label>
-                    <div style={styles.iconWrapper}><Video size={16} /></div>
-                    <select name="platform" value={formData.platform} onChange={handleInputChange} style={styles.input}>
-                      <option value="Google Meet">Google Meet (Recommended)</option>
-                      <option value="Zoom">Zoom Meeting</option>
-                      <option value="WhatsApp Video">WhatsApp Video Call</option>
-                    </select>
+                    <div style={styles.inputContainer}>
+                      <div style={styles.iconWrapper}><Video size={16} /></div>
+                      <select name="platform" value={formData.platform} onChange={handleInputChange} className="input-with-icon" style={styles.input}>
+                        <option value="Google Meet">Google Meet (Recommended)</option>
+                        <option value="Zoom">Zoom Meeting</option>
+                        <option value="WhatsApp Video">WhatsApp Video Call</option>
+                      </select>
+                    </div>
                   </div>
 
                   {/* Preferred Date */}
                   <div style={styles.inputBox}>
                     <label style={styles.label}><Calendar size={15} /> Preferred Date</label>
-                    <div style={styles.iconWrapper}><Calendar size={16} /></div>
-                    <input 
-                      type="date" 
-                      name="date" 
-                      min={getTodayDateString()}
-                      value={formData.date}
-                      onChange={handleInputChange}
-                      style={{ ...styles.input, borderColor: errors.date ? '#ef4444' : 'var(--border-light)' }} 
-                    />
+                    <div style={styles.inputContainer}>
+                      <div style={styles.iconWrapper}><Calendar size={16} /></div>
+                      <input 
+                        type="date" 
+                        name="date" 
+                        min={getTodayDateString()}
+                        value={formData.date}
+                        onChange={handleInputChange}
+                        className="input-with-icon"
+                        style={{ ...styles.input, borderColor: errors.date ? '#ef4444' : 'var(--border-light)' }} 
+                      />
+                    </div>
                     {errors.date && <span style={styles.errorText}>{errors.date}</span>}
                   </div>
 
                   {/* Message Symptoms */}
                   <div style={styles.inputBox}>
                     <label style={styles.label}><FileText size={15} /> Describe Symptoms / History</label>
-                    <div style={{ ...styles.iconWrapper, top: '35px' }}><FileText size={16} /></div>
-                    <textarea 
-                      name="message" 
-                      placeholder="Briefly explain your joint pain, injury, or operational history..." 
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      style={styles.textarea} 
-                    />
+                    <div style={styles.textareaContainer}>
+                      <div style={styles.textareaIconWrapper}><FileText size={16} /></div>
+                      <textarea 
+                        name="message" 
+                        placeholder="Briefly explain your joint pain, injury, or operational history..." 
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        className="input-with-icon"
+                        style={styles.textarea} 
+                      />
+                    </div>
                   </div>
 
                   {submitError && (
@@ -832,6 +880,10 @@ export default function OnlineTherapyPage({ onAddBooking }) {
           border: 1px solid rgba(226, 232, 240, 0.8) !important;
         }
         
+        .input-with-icon {
+          padding-left: 48px !important;
+        }
+
         /* Input fields premium interaction */
         .online-booking-grid input,
         .online-booking-grid select,

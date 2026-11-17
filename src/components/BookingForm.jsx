@@ -149,6 +149,12 @@ export default function BookingForm({ onAddBooking }) {
       gap: '8px',
       position: 'relative'
     },
+    inputContainer: {
+      position: 'relative',
+      width: '100%',
+      display: 'flex',
+      alignItems: 'center'
+    },
     label: {
       fontSize: '0.875rem',
       fontWeight: '600',
@@ -160,12 +166,18 @@ export default function BookingForm({ onAddBooking }) {
     iconWrapper: {
       position: 'absolute',
       left: '16px',
-      top: '45px',
-      color: 'var(--primary)'
+      top: '50%',
+      transform: 'translateY(-50%)',
+      color: 'var(--primary)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none',
+      zIndex: 2
     },
     input: {
       width: '100%',
-      padding: '14px 16px 14px 44px',
+      padding: '14px 16px 14px 48px',
       borderRadius: 'var(--radius-sm)',
       border: '1px solid rgba(8, 105, 114, 0.2)',
       backgroundColor: 'rgba(255, 255, 255, 0.85)',
@@ -176,9 +188,24 @@ export default function BookingForm({ onAddBooking }) {
       height: '52px',
       boxSizing: 'border-box'
     },
+    textareaContainer: {
+      position: 'relative',
+      width: '100%'
+    },
+    textareaIconWrapper: {
+      position: 'absolute',
+      left: '16px',
+      top: '16px',
+      color: 'var(--primary)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none',
+      zIndex: 2
+    },
     textarea: {
       width: '100%',
-      padding: '14px 16px 14px 44px',
+      padding: '14px 16px 14px 48px',
       borderRadius: 'var(--radius-sm)',
       border: '1px solid rgba(8, 105, 114, 0.2)',
       backgroundColor: 'rgba(255, 255, 255, 0.85)',
@@ -187,7 +214,8 @@ export default function BookingForm({ onAddBooking }) {
       transition: 'var(--transition-fast)',
       outline: 'none',
       minHeight: '120px',
-      resize: 'vertical'
+      resize: 'vertical',
+      boxSizing: 'border-box'
     },
     errorText: {
       color: '#ef4444',
@@ -253,73 +281,85 @@ export default function BookingForm({ onAddBooking }) {
                 {/* Full Name */}
                 <div style={styles.inputBox}>
                   <label style={styles.label}><User size={16} /> Full Name</label>
-                  <div style={styles.iconWrapper}><User size={18} /></div>
-                  <input 
-                    type="text" 
-                    name="name" 
-                    placeholder="John Doe" 
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    style={{
-                      ...styles.input,
-                      borderColor: errors.name ? '#ef4444' : 'var(--border-light)'
-                    }} 
-                  />
+                  <div style={styles.inputContainer}>
+                    <div style={styles.iconWrapper}><User size={18} /></div>
+                    <input 
+                      type="text" 
+                      name="name" 
+                      placeholder="John Doe" 
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      className="input-with-icon"
+                      style={{
+                        ...styles.input,
+                        borderColor: errors.name ? '#ef4444' : 'var(--border-light)'
+                      }} 
+                    />
+                  </div>
                   {errors.name && <span style={styles.errorText}>{errors.name}</span>}
                 </div>
 
                 {/* Email Address */}
                 <div style={styles.inputBox}>
                   <label style={styles.label}><Mail size={16} /> Email Address</label>
-                  <div style={styles.iconWrapper}><Mail size={18} /></div>
-                  <input 
-                    type="email" 
-                    name="email" 
-                    placeholder="john@example.com" 
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    style={{
-                      ...styles.input,
-                      borderColor: errors.email ? '#ef4444' : 'var(--border-light)'
-                    }} 
-                  />
+                  <div style={styles.inputContainer}>
+                    <div style={styles.iconWrapper}><Mail size={18} /></div>
+                    <input 
+                      type="email" 
+                      name="email" 
+                      placeholder="john@example.com" 
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      className="input-with-icon"
+                      style={{
+                        ...styles.input,
+                        borderColor: errors.email ? '#ef4444' : 'var(--border-light)'
+                      }} 
+                    />
+                  </div>
                   {errors.email && <span style={styles.errorText}>{errors.email}</span>}
                 </div>
 
                 {/* Phone Number */}
                 <div style={styles.inputBox}>
                   <label style={styles.label}><Phone size={16} /> Phone Number</label>
-                  <div style={styles.iconWrapper}><Phone size={18} /></div>
-                  <input 
-                    type="tel" 
-                    name="phone" 
-                    placeholder="+1 234 567 890" 
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    style={{
-                      ...styles.input,
-                      borderColor: errors.phone ? '#ef4444' : 'var(--border-light)'
-                    }} 
-                  />
+                  <div style={styles.inputContainer}>
+                    <div style={styles.iconWrapper}><Phone size={18} /></div>
+                    <input 
+                      type="tel" 
+                      name="phone" 
+                      placeholder="+1 234 567 890" 
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      className="input-with-icon"
+                      style={{
+                        ...styles.input,
+                        borderColor: errors.phone ? '#ef4444' : 'var(--border-light)'
+                      }} 
+                    />
+                  </div>
                   {errors.phone && <span style={styles.errorText}>{errors.phone}</span>}
                 </div>
 
                 {/* Treatment Service */}
                 <div style={styles.inputBox}>
                   <label style={styles.label}><Activity size={16} /> Select Service</label>
-                  <div style={styles.iconWrapper}><Activity size={18} /></div>
-                  <select 
-                    name="service" 
-                    value={formData.service}
-                    onChange={handleInputChange}
-                    style={{
-                      ...styles.input,
-                      borderColor: errors.service ? '#ef4444' : 'var(--border-light)'
-                    }}
-                  >
-                    <option value="">Choose program</option>
-                    {services.map((s, i) => <option key={i} value={s}>{s}</option>)}
-                  </select>
+                  <div style={styles.inputContainer}>
+                    <div style={styles.iconWrapper}><Activity size={18} /></div>
+                    <select 
+                      name="service" 
+                      value={formData.service}
+                      onChange={handleInputChange}
+                      className="input-with-icon"
+                      style={{
+                        ...styles.input,
+                        borderColor: errors.service ? '#ef4444' : 'var(--border-light)'
+                      }}
+                    >
+                      <option value="">Choose program</option>
+                      {services.map((s, i) => <option key={i} value={s}>{s}</option>)}
+                    </select>
+                  </div>
                   {errors.service && <span style={styles.errorText}>{errors.service}</span>}
                 </div>
 
@@ -327,18 +367,21 @@ export default function BookingForm({ onAddBooking }) {
                 {formData.service === 'Other' && (
                   <div style={{ ...styles.inputBox, gridColumn: 'span 2' }} className="booking-message-span">
                     <label style={styles.label}><Activity size={16} /> Specify Service Required</label>
-                    <div style={styles.iconWrapper}><Activity size={18} /></div>
-                    <input 
-                      type="text" 
-                      name="customService" 
-                      placeholder="Please specify the treatment type or condition..." 
-                      value={formData.customService}
-                      onChange={handleInputChange}
-                      style={{
-                        ...styles.input,
-                        borderColor: errors.customService ? '#ef4444' : 'var(--border-light)'
-                      }} 
-                    />
+                    <div style={styles.inputContainer}>
+                      <div style={styles.iconWrapper}><Activity size={18} /></div>
+                      <input 
+                        type="text" 
+                        name="customService" 
+                        placeholder="Please specify the treatment type or condition..." 
+                        value={formData.customService}
+                        onChange={handleInputChange}
+                        className="input-with-icon"
+                        style={{
+                          ...styles.input,
+                          borderColor: errors.customService ? '#ef4444' : 'var(--border-light)'
+                        }} 
+                      />
+                    </div>
                     {errors.customService && <span style={styles.errorText}>{errors.customService}</span>}
                   </div>
                 )}
@@ -346,18 +389,21 @@ export default function BookingForm({ onAddBooking }) {
                 {/* Preferred Date */}
                 <div style={styles.inputBox}>
                   <label style={styles.label}><Calendar size={16} /> Preferred Date</label>
-                  <div style={styles.iconWrapper}><Calendar size={18} /></div>
-                  <input 
-                    type="date" 
-                    name="date" 
-                    min={getTodayDateString()}
-                    value={formData.date}
-                    onChange={handleInputChange}
-                    style={{
-                      ...styles.input,
-                      borderColor: errors.date ? '#ef4444' : 'var(--border-light)'
-                    }} 
-                  />
+                  <div style={styles.inputContainer}>
+                    <div style={styles.iconWrapper}><Calendar size={18} /></div>
+                    <input 
+                      type="date" 
+                      name="date" 
+                      min={getTodayDateString()}
+                      value={formData.date}
+                      onChange={handleInputChange}
+                      className="input-with-icon"
+                      style={{
+                        ...styles.input,
+                        borderColor: errors.date ? '#ef4444' : 'var(--border-light)'
+                      }} 
+                    />
+                  </div>
                   {errors.date && <span style={styles.errorText}>{errors.date}</span>}
                 </div>
 
@@ -365,14 +411,17 @@ export default function BookingForm({ onAddBooking }) {
                 {/* Brief Message */}
                 <div style={{ ...styles.inputBox, gridColumn: 'span 2' }} className="booking-message-span">
                   <label style={styles.label}><FileText size={16} /> Message / Describe Symptoms</label>
-                  <div style={{ ...styles.iconWrapper, top: '39px' }}><FileText size={18} /></div>
-                  <textarea 
-                    name="message" 
-                    placeholder="Describe any pain points or injury history..." 
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    style={styles.textarea} 
-                  />
+                  <div style={styles.textareaContainer}>
+                    <div style={styles.textareaIconWrapper}><FileText size={18} /></div>
+                    <textarea 
+                      name="message" 
+                      placeholder="Describe any pain points or injury history..." 
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      className="input-with-icon"
+                      style={styles.textarea} 
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -398,9 +447,12 @@ export default function BookingForm({ onAddBooking }) {
       </div>
 
       <style>{`
+        .input-with-icon {
+          padding-left: 48px !important;
+        }
         @media (max-width: 768px) {
           .booking-card {
-            padding: 24px !important;
+            padding: 24px 18px !important;
           }
           .booking-form-grid {
             grid-template-columns: 1fr !important;
@@ -408,6 +460,11 @@ export default function BookingForm({ onAddBooking }) {
           }
           .booking-message-span {
             grid-column: span 1 !important;
+          }
+          .booking-card input,
+          .booking-card select,
+          .booking-card textarea {
+            padding-left: 48px !important;
           }
         }
       `}</style>
