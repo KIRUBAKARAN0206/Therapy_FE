@@ -122,13 +122,19 @@ export default function Footer() {
           </div>
 
           {/* Center: CodeThrive Infotech Credit Badge with Official Uploaded Logo */}
-          <div className="codethrive-credit-badge">
+          <a
+            href="https://codethriveinfotech.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="codethrive-credit-badge"
+            title="Visit CodeThrive Infotech"
+          >
             <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>Designed & Developed by</span>
             <div className="codethrive-logo-box">
               <img src={codeThriveLogo} alt="CodeThrive Infotech Logo" className="codethrive-logo-img" />
               <span className="codethrive-company-name">CodeThrive Infotech</span>
             </div>
-          </div>
+          </a>
 
           {/* Right: Privacy Policy & Terms of Service */}
           <div className="footer-bottom-links">
